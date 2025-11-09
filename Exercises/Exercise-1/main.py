@@ -12,9 +12,9 @@ download_uris = [
     "https://divvy-tripdata.s3.amazonaws.com/Divvy_Trips_2220_Q1.zip",
 ]
 
+# TODO - add extra extensions like async downloads and testing
 
 def main():
-    # your code here
     print('Start Exercise 1')
 
     # Create 'downloads' folder if it doesn't exist
@@ -22,7 +22,6 @@ def main():
     os.makedirs(directory_name, exist_ok=True)
 
     # Download each file from URIs
-    # TODO - handle cases that may not work for download or unzipping
     for name in download_uris:
         response = requests.get(name, stream=True)
         if response.status_code != 200:
